@@ -19,8 +19,8 @@ dist/
 *.tsbuildinfo
 
 # Database & Local State
-data/
-backend/data/
+/data/
+/backend/data/
 *.db
 *.db-shm
 *.db-wal
