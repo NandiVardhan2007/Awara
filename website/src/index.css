@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #F6F4EF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-glass: rgba(255, 255, 255, 0.86);
+  --bg-subtle: #EFECE5;
+  --bg-ink: #141311;
+
+  --text-primary: #141311;
+  --text-secondary: #544F48;
+  --text-muted: #756E64;
+
+  --accent-brass: #9A5B13;
+  --accent-brass-soft: #FDF6EA;
+  --accent-gold: #D4A24C;
+
+  --border-subtle: #E5E0D4;
+  --border-strong: #CFC7B8;
+  --shadow-card: 0 1px 2px rgba(20, 19, 17, 0.04), 0 6px 18px rgba(20, 19, 17, 0.025);
+  --shadow-card-hover: 0 10px 30px rgba(20, 19, 17, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.font-display {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-sans {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-enter {
+  animation: panelEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes kineticRise {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kinetic-line {
+  display: block;
+  overflow: hidden;
+}
+
+.kinetic-line > span {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+}
+
+.kinetic-active .kinetic-line > span {
+  animation: kineticRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseFlow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+}
+
+.animate-pulse-flow {
+  animation: pulseFlow 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

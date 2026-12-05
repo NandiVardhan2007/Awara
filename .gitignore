@@ -1,0 +1,40 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+waha/.env
+waha/.env.*
+!waha/.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Next.js / Vite
+node_modules/
+.next/
+dist/
+*.tsbuildinfo
+
+# Database & Local State
+data/
+backend/data/
+*.db
+*.db-shm
+*.db-wal
+
+# Flutter / Mobile
+mobile/.dart_tool/
+mobile/build/
+mobile/.idea/
+
+# WAHA Runtime & Sessions
+waha/.sessions/
+waha/.yarn/
+waha/dist/
+
+# Archives & Logs
+*.zip
+*.log

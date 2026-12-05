@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #F6F4EF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-glass: rgba(255, 255, 255, 0.84);
+  --bg-subtle: #EFECE5;
+  --bg-ink: #141311;
+  --bg-sidebar: #161513;
+
+  --text-primary: #141311;
+  --text-secondary: #544F48;
+  --text-muted: #756E64;
+
+  --accent-brass: #9A5B13;
+  --accent-brass-hover: #7D480C;
+  --accent-brass-soft: #FDF6EA;
+  --accent-gold: #D4A24C;
+
+  --border-subtle: #E5E0D4;
+  --border-strong: #CFC7B8;
+  --shadow-card: 0 1px 2px rgba(20, 19, 17, 0.04), 0 6px 18px rgba(20, 19, 17, 0.025);
+  --shadow-card-hover: 0 8px 28px rgba(20, 19, 17, 0.07);
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-sans {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-enter {
+  animation: panelEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle custom scrollbars for sidebar & chat panes */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(117, 110, 100, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(117, 110, 100, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
