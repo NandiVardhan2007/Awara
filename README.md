@@ -15,9 +15,10 @@
 
 ## Video Walkthrough
 
-[![Awara Video Walkthrough](https://img.youtube.com/vi/Q1lGAZ8tja0/hqdefault.jpg)](https://youtu.be/Q1lGAZ8tja0)
+<video src="https://github.com/NandiVardhan2007/Awara/raw/main/assets/awara-demo.mp4" controls="controls" width="100%"></video>
 
-> Watch the full walkthrough on YouTube: https://youtu.be/Q1lGAZ8tja0
+- **Direct MP4:** [assets/awara-demo.mp4](assets/awara-demo.mp4) (`10.76 MB`, 1080p)
+- **YouTube:** https://youtu.be/Q1lGAZ8tja0
 
 ---
 
