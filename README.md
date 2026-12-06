@@ -15,9 +15,10 @@
 
 ## Video Walkthrough
 
-<video src="https://github.com/NandiVardhan2007/Awara/raw/main/assets/awara-demo.mp4" controls="controls" width="100%"></video>
+[![Watch Awara Video Walkthrough](assets/awara-poster.jpg)](https://nandivardhan2007.github.io/Awara/#walkthrough)
 
-- **Direct MP4:** [assets/awara-demo.mp4](assets/awara-demo.mp4) (`10.76 MB`, 1080p)
+- **Watch Directly in Browser (MP4):** https://nandivardhan2007.github.io/Awara/#walkthrough
+- **Download / Raw MP4:** [assets/awara-demo.mp4](assets/awara-demo.mp4) (`8.66 MB`, 1080p)
 - **YouTube:** https://youtu.be/Q1lGAZ8tja0
 
 ---
@@ -52,26 +53,31 @@ Awara is built as a customizable template (`backend/app/knowledge_base.py` + **P
 
 ## Architecture
 
-```text
-WhatsApp Customer ──► WhatsApp Gateway (:3000)
-                      (Reference: Open-Source WAHA, or Cloud API / Twilio)
-                           │
-                           ▼
-                  FastAPI Backend (:8000)
-          ┌────────────────┼────────────────┐
-          ▼                ▼                ▼
-   Whitelist Gate    Guardrails &     Voice & Vision
-   (@lid resolver)   Area Calculator  (Sarvam, Groq,
-                                       Cartesia, Gemini)
-          │                │                │
-          └────────────────▼────────────────┘
-                 SQLite + RAG / CAG / MAG
-                 Leads · Visits · PDF Quotes
-                           │
-          ┌────────────────┴────────────────┐
-          ▼                                 ▼
-  Next.js Studio (:3001)           Android Owner App
-  Inbox · CRM · Sandbox            Inbox · CRM · Alerts
+```mermaid
+flowchart TD
+    User["WhatsApp Customer\n(Text · Voice .ogg · Room Photo)"] --> GW["WhatsApp Gateway (:3000)\nReference: Open-Source WAHA\nor Cloud API / Evolution / Twilio"]
+    GW -->|Webhook| API["FastAPI Backend (:8000)"]
+
+    subgraph Core["Processing & Guardrails"]
+        WL["Whitelist Gate\n(@lid JID Resolver)"]
+        GR["Security Guardrails\n(Injection · Links · Magic Bytes)"]
+        VV["Voice & Vision Pipeline\n(Sarvam · Groq · Cartesia · Gemini)"]
+        CA["Area Calculator & PDF Quotes"]
+    end
+
+    API --> WL --> GR --> VV --> CA
+
+    subgraph Mem["SQLite + Hybrid Memory"]
+        RAG["RAG\n(Catalog & Docs)"]
+        CAG["CAG\n(0-Token Trigram Cache)"]
+        MAG["MAG\n(Long-Term Customer Facts)"]
+        CRM["Leads · Appointments · Slots"]
+    end
+
+    CA --> Mem
+    Mem --> Studio["Next.js Admin Studio (:3001)\nInbox · CRM · Voice Sandbox · QR"]
+    Mem --> Mobile["Flutter Android App\nChats · Leads · Schedule Alerts"]
+    Mem --> Sheets["Google Sheets Sync\n(Optional Webhook)"]
 ```
 
 ### Core Capabilities
