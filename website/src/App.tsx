@@ -45,6 +45,7 @@ export default function App() {
   const [openConfigKey, setOpenConfigKey] = useState<string>("ai-keys");
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
   const [setupTab, setSetupTab] = useState<"quick" | "manual" | "verify">("quick");
+  const [playVideo, setPlayVideo] = useState(false);
 
   useEffect(() => {
     let rafId = 0;
@@ -672,15 +673,57 @@ flutter test`,
           </ScrollReveal>
 
           <ScrollReveal>
-            <div className="aspect-video w-full rounded-2xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-ink)] shadow-[var(--shadow-card)]">
-              <iframe
-                className="w-full h-full"
-                src="https://www.youtube.com/embed/Q1lGAZ8tja0"
-                title="Awara — Full Platform Walkthrough"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
+            <div className="aspect-video w-full rounded-2xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-ink)] shadow-[var(--shadow-card)] relative">
+              {playVideo ? (
+                <iframe
+                  className="w-full h-full"
+                  src="https://www.youtube.com/embed/Q1lGAZ8tja0?autoplay=1&rel=0"
+                  title="Awara — Full Platform Walkthrough"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setPlayVideo(true)}
+                  aria-label="Play Awara walkthrough video"
+                  className="group relative w-full h-full flex items-center justify-center focus:outline-none"
+                >
+                  <img
+                    src="https://i.ytimg.com/vi/Q1lGAZ8tja0/hqdefault.jpg"
+                    alt="Awara video walkthrough thumbnail"
+                    className="w-full h-full object-cover opacity-80 group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+                  <span className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[var(--accent-gold)] text-[var(--bg-ink)] flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                    <svg className="w-7 h-7 sm:w-8 sm:h-8 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                  <span className="absolute bottom-4 left-5 z-10 text-left text-white">
+                    <span className="block font-mono text-[11px] uppercase tracking-wider text-[var(--accent-gold)]">
+                      Click to Play Embed
+                    </span>
+                    <span className="block text-sm sm:text-base font-medium">
+                      Awara — Full Platform Walkthrough
+                    </span>
+                  </span>
+                </button>
+              )}
             </div>
+            <p className="mt-3 text-xs text-[var(--text-muted)]">
+              If embedded playback is blocked by your browser or network,{" "}
+              <a
+                href="https://youtu.be/Q1lGAZ8tja0"
+                target="_blank"
+                rel="noreferrer"
+                className="underline text-[var(--accent-brass)] hover:text-[var(--text-primary)]"
+              >
+                watch directly on YouTube
+              </a>
+              .
+            </p>
           </ScrollReveal>
         </div>
       </section>

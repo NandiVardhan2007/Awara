@@ -15,7 +15,7 @@
 
 ## Video Walkthrough
 
-[![Awara Video Walkthrough](https://img.youtube.com/vi/Q1lGAZ8tja0/maxresdefault.jpg)](https://youtu.be/Q1lGAZ8tja0)
+[![Awara Video Walkthrough](https://img.youtube.com/vi/Q1lGAZ8tja0/hqdefault.jpg)](https://youtu.be/Q1lGAZ8tja0)
 
 > Watch the full walkthrough on YouTube: https://youtu.be/Q1lGAZ8tja0
 
