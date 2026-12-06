@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/d4267f9b-bd9e-4f09-a5f1-22ad194326a0
-
 # Awara — Multilingual WhatsApp & Voice AI Concierge
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -19,9 +15,9 @@ https://github.com/user-attachments/assets/d4267f9b-bd9e-4f09-a5f1-22ad194326a0
 
 ## Video Walkthrough
 
-[![Watch Awara Video Walkthrough](assets/awara-poster.jpg)](https://nandivardhan2007.github.io/Awara/#walkthrough)
+https://github.com/user-attachments/assets/d4267f9b-bd9e-4f09-a5f1-22ad194326a0
 
-- **Watch Directly in Browser (MP4):** https://nandivardhan2007.github.io/Awara/#walkthrough
+- **Watch on Showcase Site:** https://nandivardhan2007.github.io/Awara/#walkthrough
 - **Download / Raw MP4:** [assets/awara-demo.mp4](assets/awara-demo.mp4) (`8.66 MB`, 1080p)
 - **YouTube:** https://youtu.be/Q1lGAZ8tja0
 
