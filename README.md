@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/d4267f9b-bd9e-4f09-a5f1-22ad194326a0
+
 # Awara — Multilingual WhatsApp & Voice AI Concierge
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
